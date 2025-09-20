@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whop Video Clipper - Editor</title>
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+    <div class="editor-container">
+        <!-- Header -->
+        <header class="editor-header">
+            <div class="header-left">
+                <button class="btn btn-secondary" id="backBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Back to Popup
+                </button>
+                <h1>Video Editor</h1>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="editorThemeToggle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+                <button class="btn btn-primary" id="saveBtn">Save</button>
+                <button class="btn btn-primary" id="exportBtn">Export</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="editor-main">
+            <!-- Video Player Section -->
+            <div class="video-section">
+                <div class="video-player">
+                    <video id="videoPlayer" controls>
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-overlay" id="videoOverlay">
+                        <div class="text-overlay" id="textOverlay">Sample Text Overlay</div>
+                    </div>
+                </div>
+                
+                <!-- Timeline -->
+                <div class="timeline-section">
+                    <div class="timeline-controls">
+                        <button class="btn btn-small" id="playPauseBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="5,3 19,12 5,21" stroke="currentColor" stroke-width="2" fill="currentColor"/>
+                            </svg>
+                        </button>
+                        <span class="time-display" id="timeDisplay">00:00 / 00:00</span>
+                    </div>
+                    
+                    <div class="timeline-container">
+                        <div class="timeline" id="timeline">
+                            <div class="timeline-track"></div>
+                            <div class="timeline-progress" id="timelineProgress"></div>
+                            <div class="timeline-handle start" id="startHandle"></div>
+                            <div class="timeline-handle end" id="endHandle"></div>
+                            <div class="timeline-playhead" id="playhead"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="controls-panel">
+                <div class="control-section">
+                    <h3>Captions</h3>
+                    <div class="control-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="captionsToggle">
+                            <span class="toggle-slider"></span>
+                            Enable Captions
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Text Overlay</h3>
+                    <div class="control-group">
+                        <input type="text" id="overlayText" placeholder="Enter overlay text" value="Sample Text Overlay">
+                        <div class="overlay-controls">
+                            <label>
+                                Position:
+                                <select id="overlayPosition">
+                                    <option value="top">Top</option>
+                                    <option value="center" selected>Center</option>
+                                    <option value="bottom">Bottom</option>
+                                </select>
+                            </label>
+                            <label>
+                                Size:
+                                <input type="range" id="overlaySize" min="12" max="48" value="24">
+                                <span id="sizeValue">24px</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Trim Video</h3>
+                    <div class="control-group">
+                        <div class="trim-inputs">
+                            <label>
+                                Start:
+                                <input type="number" id="startTime" min="0" step="0.1" placeholder="0.0">
+                            </label>
+                            <label>
+                                End:
+                                <input type="number" id="endTime" min="0" step="0.1" placeholder="10.0">
+                            </label>
+                        </div>
+                        <button class="btn btn-secondary btn-full" id="previewTrimBtn">Preview Trim</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="editor.js"></script>
+</body>
+</html>

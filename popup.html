@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whop Video Clipper</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1>Whop Video Clipper</h1>
+            <button class="theme-toggle" id="themeToggle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="section">
+            <h2>Upload Video</h2>
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" accept="video/*" hidden>
+                <div class="upload-content">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="7,10 12,15 17,10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <p>Choose Video or Drop Here</p>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <input type="url" id="linkInput" placeholder="Or paste YouTube/Google Drive link">
+                <button class="btn btn-primary" id="uploadBtn">Upload</button>
+            </div>
+        </div>
+
+        <!-- Processing Options -->
+        <div class="section">
+            <h2>Processing Options</h2>
+            <div class="checkbox-group">
+                <label class="checkbox-item">
+                    <input type="checkbox" id="clippedAI">
+                    <span class="checkmark"></span>
+                    Clip with ClippedAI
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="funclip">
+                    <span class="checkmark"></span>
+                    Clip with Funclip
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="captions">
+                    <span class="checkmark"></span>
+                    Add Captions (Caption Ninja)
+                </label>
+            </div>
+        </div>
+
+        <!-- Prompt Clipping -->
+        <div class="section">
+            <h2>Prompt Clipping</h2>
+            <div class="input-group">
+                <input type="text" id="promptInput" placeholder="Enter prompt (e.g. 'clip every time speaker laughs')">
+                <button class="btn btn-secondary" id="generateBtn">Generate Clips</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="section" id="resultsSection" style="display: none;">
+            <h2>Generated Clips</h2>
+            <div class="clips-container" id="clipsContainer">
+                <!-- Clips will be dynamically added here -->
+            </div>
+            <button class="btn btn-primary btn-full" id="exportAllBtn">Export All Clips</button>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading" id="loadingState" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing your video...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="supabase.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
